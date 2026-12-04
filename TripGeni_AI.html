@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10182c">
+<title>TripGeni AI — Your journey, intelligently planned</title>
+<style>
+:root{--ink:#172033;--muted:#718096;--navy:#10182c;--blue:#536dfe;--cyan:#52d6d0;--paper:#f5f7fb;--line:#e7ebf3;--white:#fff;--shadow:0 18px 55px rgba(24,39,75,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:76px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:850;font-size:20px;letter-spacing:-.7px}.brand-mark{height:38px;width:38px;border-radius:13px;background:linear-gradient(135deg,#536dfe,#4bd5cb);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 7px 18px #536dfe44}.brand span:last-child{color:var(--blue)}.navlinks{display:flex;gap:28px}.navlinks a{color:#667085;text-decoration:none;font-size:13px;font-weight:650}.navlinks a:hover{color:var(--blue)}.nav-actions{display:flex;align-items:center;gap:10px}.saved-count{font-size:12px;color:#5d687b}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-2px)}.btn-primary{color:white;background:linear-gradient(120deg,#536dfe,#7459e8);box-shadow:0 9px 22px #536dfe35}.btn-soft{background:#eef1ff;color:#4b5fe0}.btn-white{background:white;color:#27334b}.btn-outline{background:white;border:1px solid var(--line);color:#344054}
+.hero{background:radial-gradient(ellipse at 80% 20%,#314a83 0,transparent 40%),linear-gradient(120deg,#10182c 0%,#17284a 60%,#183b51 100%);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:470px;height:470px;border:1px solid #ffffff16;border-radius:50%;right:-100px;top:-220px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}.hero-inner{padding:76px 0 72px;display:grid;grid-template-columns:1.02fr .98fr;gap:50px;align-items:center;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #ffffff32;border-radius:50px;color:#cbd7ff;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}.spark{color:#69e0d5}.hero h1{font-size:clamp(42px,5.6vw,66px);line-height:1.04;letter-spacing:-2.8px;margin:22px 0 18px;max-width:620px}.hero h1 em{font-style:normal;color:#78e3dc}.hero-copy{font-size:16px;line-height:1.8;color:#c3cce0;max-width:510px}.hero-points{display:flex;gap:22px;flex-wrap:wrap;margin-top:27px;color:#d9e1f3;font-size:12px}.hero-points span{display:flex;align-items:center;gap:7px}.hero-art{min-height:365px;position:relative}.hero-photo{position:absolute;inset:12px 10px 15px 30px;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#6ba6b5,#314a83);box-shadow:0 30px 70px #0005}.hero-photo img{width:100%;height:100%;object-fit:cover;opacity:.88}.photo-overlay{position:absolute;inset:0;background:linear-gradient(0deg,#10182c99,transparent 65%)}.floating-card{position:absolute;background:#fff;color:var(--ink);border-radius:17px;padding:15px 17px;box-shadow:0 18px 45px #0003}.float-top{top:0;left:0}.float-bottom{right:-4px;bottom:0;min-width:190px}.float-label{font-size:10px;color:#8a94a7;font-weight:800;text-transform:uppercase;letter-spacing:.8px}.float-value{font-size:18px;font-weight:850;margin-top:5px}.float-sub{font-size:11px;color:#7b8798;margin-top:3px}.mini-avatars{display:flex;margin-top:10px}.mini-avatars i{width:25px;height:25px;border-radius:50%;border:2px solid white;background:#e7a889;margin-right:-6px}
+.section{padding:72px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:27px}.kicker{font-size:11px;font-weight:850;color:var(--blue);letter-spacing:1.3px;text-transform:uppercase}.section h2{font-size:32px;letter-spacing:-1.2px;margin:8px 0 0}.section-sub{color:var(--muted);font-size:14px;line-height:1.7;margin-top:9px}.planner-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.panel-title{font-size:17px;font-weight:850;margin:0 0 5px}.panel-desc{font-size:12px;color:var(--muted);margin:0 0 22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#4c5870}.field input,.field select{width:100%;border:1px solid #e1e6ef;border-radius:11px;padding:12px 12px;background:#fbfcff;color:#263247;outline:none;min-width:0}.field input:focus,.field select:focus{border-color:#7d8bff;box-shadow:0 0 0 3px #536dfe16}.styles{display:flex;gap:8px;flex-wrap:wrap}.style-chip{border:1px solid #e4e8f0;background:#fff;color:#586477;border-radius:30px;padding:9px 12px;font-size:11px;font-weight:750}.style-chip.active{background:#eef0ff;border-color:#aab4ff;color:#4e5fe0}.form-actions{display:flex;gap:10px;align-items:center;margin-top:20px}.form-actions .btn-primary{flex:1}.tiny-note{font-size:10px;color:#929bad;line-height:1.5;margin-top:12px}.side-panel{background:linear-gradient(145deg,#eff3ff,#f2fbfa);border:1px solid #e1e9f6;border-radius:22px;padding:24px;min-height:100%}.side-panel h3{font-size:18px;margin:0 0 8px}.side-panel>p{font-size:12px;color:#748198;line-height:1.7;margin:0 0 18px}.feature-row{display:flex;gap:12px;margin:16px 0}.feature-icon{height:36px;width:36px;flex:0 0 36px;border-radius:12px;background:white;display:grid;place-items:center;color:#536dfe;font-size:16px;box-shadow:0 4px 12px #273a6410}.feature-row strong{display:block;font-size:12px}.feature-row small{display:block;color:#7d8799;font-size:11px;line-height:1.5;margin-top:3px}.tip{background:white;border-radius:15px;padding:14px;margin-top:22px;color:#67738a;font-size:11px;line-height:1.6}.tip b{color:#4053c8}
+.results{display:none;padding:0 0 70px}.results.show{display:block}.result-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.result-top h2{font-size:27px;margin:0}.result-actions{display:flex;gap:8px;flex-wrap:wrap}.result-grid{display:grid;grid-template-columns:1fr 300px;gap:20px}.itinerary,.budget{background:white;border:1px solid var(--line);border-radius:20px;padding:22px}.day{border:1px solid #e9edf4;border-radius:15px;padding:17px;margin-top:13px}.day-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.day-head h3{margin:0;font-size:14px}.day-tag{font-size:10px;background:#eff2ff;color:#5366d9;padding:6px 9px;border-radius:30px;font-weight:800}.activity{display:flex;gap:12px;padding:13px 0 0;margin-top:12px;border-top:1px solid #f0f2f6}.activity-time{font-size:10px;color:#536dfe;font-weight:850;min-width:72px;padding-top:2px}.activity strong{font-size:12px}.activity p{font-size:11px;color:#7b8798;margin:4px 0 0;line-height:1.5}.budget h3{margin:0 0 6px;font-size:16px}.budget>p{font-size:11px;color:#8791a2;margin:0 0 20px}.budget-total{background:#f0f3ff;border-radius:14px;padding:15px;margin-bottom:16px}.budget-total small{color:#7884a0;font-size:10px}.budget-total strong{display:block;font-size:27px;color:#4055d8;margin-top:4px}.cost-line{display:flex;justify-content:space-between;font-size:11px;margin:13px 0;color:#657187}.cost-line b{color:#263247}.budget-foot{font-size:10px;color:#99a1af;line-height:1.6;margin-top:18px}.saved-note{font-size:11px;color:#1d927e;margin-top:12px;min-height:16px}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.dest-card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #20345b09;transition:.25s}.dest-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.dest-img{height:190px;position:relative;background:#d9e2ee}.dest-img img{width:100%;height:100%;object-fit:cover}.dest-pill{position:absolute;top:13px;left:13px;background:#ffffffed;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:850;color:#4254ce}.dest-body{padding:17px}.dest-body h3{margin:0;font-size:16px}.dest-body p{font-size:11px;color:#7b8798;line-height:1.6;min-height:36px}.dest-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#536177}.dest-meta b{color:#4f60d8}.dest-button{border:0;background:none;color:#536dfe;font-size:11px;font-weight:850;padding:0}
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:20;border:0;border-radius:50px;padding:14px 18px;color:white;background:linear-gradient(120deg,#536dfe,#765ce8);box-shadow:0 12px 28px #536dfe55;font-weight:800}.chat-box{position:fixed;right:22px;bottom:82px;width:min(355px,calc(100vw - 30px));background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 20px 60px #16244830;z-index:20;overflow:hidden;display:none}.chat-box.open{display:block}.chat-head{background:#172341;color:white;padding:15px 17px;display:flex;justify-content:space-between;align-items:center}.chat-head strong{font-size:13px}.chat-head small{display:block;color:#b9c5df;font-size:10px;margin-top:3px}.chat-head button{background:none;border:0;color:white;font-size:20px}.chat-messages{height:250px;overflow:auto;padding:14px;background:#f8f9fc}.msg{max-width:88%;padding:10px 12px;border-radius:13px;font-size:11px;line-height:1.5;margin:7px 0}.msg.bot{background:white;border:1px solid #edf0f5;color:#566176}.msg.user{background:#e9edff;color:#4658c9;margin-left:auto}.chat-input{display:flex;padding:10px;gap:7px}.chat-input input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;outline:none}.chat-input button{border:0;background:#536dfe;color:white;border-radius:10px;padding:0 13px;font-weight:800}
+footer{background:#111a30;color:#aeb9ce;padding:35px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{color:white;font-weight:850}.footer-inner p{font-size:11px;margin:6px 0 0}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;background:#172341;color:white;padding:12px 18px;border-radius:12px;font-size:12px;z-index:50;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:20px;padding:60px 0}.hero-art{min-height:300px;max-width:600px;width:100%;margin:auto}.planner-layout,.result-grid{grid-template-columns:1fr}.dest-grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}header{height:66px}.brand{font-size:18px}.nav-actions .saved-count{display:none}.hero-inner{padding:48px 0}.hero h1{font-size:43px}.hero-copy{font-size:14px}.hero-art{min-height:240px}.floating-card{padding:11px 13px}.float-bottom{min-width:155px}.section{padding:52px 0}.section h2{font-size:26px}.section-head{display:block}.panel{padding:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.dest-grid{grid-template-columns:1fr}.dest-img{height:205px}.result-top{align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column}.chat-fab{right:14px;bottom:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#"><span class="brand-mark">✦</span>Trip<span>Geni</span><span style="font-size:10px;color:#8490a5;letter-spacing:1px;margin-left:-6px">AI</span></a>
+  <nav class="navlinks"><a href="#planner">Plan a trip</a><a href="#discover">Discover</a><a href="#how">How it works</a></nav>
+  <div class="nav-actions"><span class="saved-count" id="savedCount">0 saved trips</span><button class="btn btn-soft" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">Start planning ↗</button></div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap hero-inner">
+  <div>
+   <div class="eyebrow"><span class="spark">✦</span> YOUR PERSONAL AI TRAVEL COMPANION</div>
+   <h1>Less planning.<br><em>More exploring.</em></h1>
+   <p class="hero-copy">Turn your travel ideas into thoughtful itineraries. Tell TripGeni what you love, where you want to go, and what you want to spend — we'll shape the journey.</p>
+   <div class="hero-points"><span>✦ Made around you</span><span>◷ Day-by-day plans</span><span>⌁ Budget-aware ideas</span></div>
+   <div style="margin-top:30px"><button class="btn btn-white" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">Create my trip <span>→</span></button></div>
+  </div>
+  <div class="hero-art">
+   <div class="hero-photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Mountain lake and scenic travel landscape"><div class="photo-overlay"></div></div>
+   <div class="floating-card float-top"><div class="float-label">✦ Your next adventure</div><div class="float-value">Somewhere wonderful</div><div class="float-sub">A plan that feels like you</div></div>
+   <div class="floating-card float-bottom"><div class="float-label">TRIP MATCH</div><div class="float-value">98% <span style="font-size:12px;color:#159c88">✦</span></div><div class="float-sub">Based on your travel style</div><div class="mini-avatars"><i></i><i style="background:#9eb9cf"></i><i style="background:#d9c18e"></i></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="planner">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">YOUR JOURNEY STARTS HERE</div><h2>Build a trip that feels like you.</h2><p class="section-sub">A few details are all we need to sketch out your next great adventure.</p></div></div>
+  <div class="planner-layout">
+   <div class="panel">
+    <h3 class="panel-title">✦ Tell us about your trip</h3><p class="panel-desc">Customize your journey with a few simple details.</p>
+    <form id="tripForm">
+     <div class="form-grid">
+      <div class="field"><label for="from">STARTING FROM</label><input id="from" placeholder="e.g. Hyderabad" required></div>
+      <div class="field"><label for="destination">WHERE TO?</label><input id="destination" placeholder="e.g. Munnar, Kerala" required></div>
+      <div class="field"><label for="startDate">START DATE</label><input type="date" id="startDate" required></div>
+      <div class="field"><label for="days">TRIP DURATION</label><select id="days"><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="7">7 days</option></select></div>
+      <div class="field"><label for="travelers">TRAVELERS</label><select id="travelers"><option value="1">Solo</option><option value="2" selected>2 travelers</option><option value="3">3 travelers</option><option value="4">4 travelers</option><option value="5">5 travelers</option><option value="6">6+ travelers</option></select></div>
+      <div class="field"><label for="budget">TOTAL BUDGET (₹)</label><input type="number" id="budget" min="1000" step="500" placeholder="e.g. 15000" required></div>
+      <div class="field full"><label>YOUR TRAVEL STYLE</label><div class="styles" id="styles">
+       <button type="button" class="style-chip active" data-style="Nature">🌿 Nature</button><button type="button" class="style-chip" data-style="Adventure">⛰ Adventure</button><button type="button" class="style-chip" data-style="Culture">🏛 Culture</button><button type="button" class="style-chip" data-style="Food">🍜 Food</button><button type="button" class="style-chip" data-style="Relaxation">☀ Relaxation</button><button type="button" class="style-chip" data-style="Luxury">✧ Luxury</button>
+      </div></div>
+      <div class="field full"><label for="extra">ANYTHING ELSE? <span style="color:#a0a8b6;font-weight:500">(OPTIONAL)</span></label><input id="extra" placeholder="e.g. scenic stays, local food, hidden gems..."></div>
+     </div>
+     <div class="form-actions"><button class="btn btn-primary" type="submit">✦ Generate my itinerary</button><button class="btn btn-outline" type="reset" id="resetBtn">Reset</button></div>
+     <p class="tiny-note">Demo mode: this prototype creates a sample itinerary in your browser. Prices and schedules are estimates, not live travel quotes.</p>
+    </form>
+   </div>
+   <aside class="side-panel" id="how">
+    <div class="kicker">THE TRIPGENI DIFFERENCE</div><h3>Thoughtful travel, made simple.</h3><p>Not another endless list of places. Get a clear starting plan built around what matters to you.</p>
+    <div class="feature-row"><div class="feature-icon">✦</div><div><strong>Personalized suggestions</strong><small>Shape ideas around your interests, pace, and budget.</small></div></div>
+    <div class="feature-row"><div class="feature-icon">▤</div><div><strong>Day-by-day structure</strong><small>See a balanced outline of activities for each day.</small></div></div>
+    <div class="feature-row"><div class="feature-icon">₹</div><div><strong>Budget overview</strong><small>Understand the main cost categories before you go.</small></div></div>
+    <div class="feature-row"><div class="feature-icon">♡</div><div><strong>Save your favorites</strong><small>Keep a shortlist of trip plans in this browser session.</small></div></div>
+    <div class="tip">💡 <b>Travel tip:</b> Leave a little breathing room in your itinerary. The best discoveries are sometimes unplanned.</div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="results" id="results">
+ <div class="wrap">
+  <div class="result-top"><div><div class="kicker">YOUR PERSONALIZED OUTLINE</div><h2 id="resultTitle">Your trip plan</h2><div class="section-sub" id="resultSub"></div></div><div class="result-actions"><button class="btn btn-outline" onclick="window.print()">⇩ Print / Save PDF</button><button class="btn btn-primary" id="saveTripBtn">♡ Save trip</button></div></div>
+  <div class="result-grid"><div class="itinerary"><h3 style="margin:0;font-size:17px">Your day-by-day itinerary</h3><div id="daysOutput"></div></div><aside class="budget"><h3>Estimated trip budget</h3><p>Planning estimate · Indian Rupees</p><div class="budget-total"><small>ESTIMATED TOTAL</small><strong id="totalCost">₹0</strong></div><div id="costBreakdown"></div><div class="budget-foot">Estimates are illustrative and vary by season, availability, travel choices, and location. Verify all costs before booking.</div><div class="saved-note" id="savedNote"></div></aside></div>
+ </div>
+</section>
+
+<section class="section" id="discover">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">A LITTLE INSPIRATION</div><h2>Places worth dreaming about.</h2><p class="section-sub">A few ideas to get your imagination moving.</p></div><span class="saved-count">Curated inspiration ✦</span></div>
+  <div class="dest-grid">
+   <article class="dest-card"><div class="dest-img"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80" alt="Mountain valley" loading="lazy"><span class="dest-pill">NATURE ESCAPE</span></div><div class="dest-body"><h3>Munnar, Kerala</h3><p>Misty tea gardens, winding roads, and quiet mountain mornings.</p><div class="dest-meta"><span>🌿 Nature · 3–4 days</span><b>From ₹8,000</b></div><div style="margin-top:14px"><button class="dest-button" onclick="pickDestination('Munnar, Kerala')">Plan this trip →</button></div></div></article>
+   <article class="dest-card"><div class="dest-img"><img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80" alt="Goa beach" loading="lazy"><span class="dest-pill">COASTAL BREAK</span></div><div class="dest-body"><h3>Goa</h3><p>Sunset beaches, colorful streets, and laid-back coastal energy.</p><div class="dest-meta"><span>☀ Relaxation · 3–5 days</span><b>From ₹10,000</b></div><div style="margin-top:14px"><button class="dest-button" onclick="pickDestination('Goa')">Plan this trip →</button></div></div></article>
+   <article class="dest-card"><div class="dest-img"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" alt="Taj Mahal" loading="lazy"><span class="dest-pill">CULTURE & HERITAGE</span></div><div class="dest-body"><h3>Agra, Uttar Pradesh</h3><p>Explore iconic architecture, history, gardens, and local flavors.</p><div class="dest-meta"><span>🏛 Culture · 2–3 days</span><b>From ₹6,000</b></div><div style="margin-top:14px"><button class="dest-button" onclick="pickDestination('Agra, Uttar Pradesh')">Plan this trip →</button></div></div></article>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><div><div class="footer-brand">✦ TripGeni AI</div><p>Your journey, intelligently imagined.</p></div><p>© 2026 TripGeni AI · A travel-planning prototype</p></div></footer>
+
+<div class="chat-box" id="chatBox"><div class="chat-head"><div><strong>✦ TripGeni travel assistant</strong><small>Ask for ideas and planning tips</small></div><button onclick="toggleChat()" aria-label="Close chat">×</button></div><div class="chat-messages" id="chatMessages"><div class="msg bot">Hi there! 🌍 Tell me what kind of trip you're dreaming about, or ask me for a travel-planning tip.</div></div><form class="chat-input" id="chatForm"><input id="chatText" placeholder="Ask a travel question..." autocomplete="off"><button type="submit">Send</button></form></div>
+<button class="chat-fab" onclick="toggleChat()">✦ Ask TripGeni</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let selectedStyle='Nature', currentTrip=null, savedTrips=[];
+document.querySelectorAll('.style-chip').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.style-chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');selectedStyle=btn.dataset.style}));
+const today=new Date();$('startDate').min=today.toISOString().slice(0,10);$('startDate').value=today.toISOString().slice(0,10);
+function money(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function pickDestination(name){$('destination').value=name;$('planner').scrollIntoView({behavior:'smooth'});$('destination').focus()}
+function makeActivities(style,dest,day){
+ const pools={
+ Nature:[['8:00 AM','Scenic morning viewpoint','Start early for cooler air and peaceful views.'],['11:00 AM','Nature walk or garden visit','Explore the landscape at a relaxed pace.'],['2:00 PM','Local café and slow afternoon','Take a break and enjoy regional flavors.'],['5:00 PM','Golden-hour photo stop','Find a scenic spot to enjoy the evening light.']],
+ Adventure:[['7:00 AM','Outdoor adventure session','Choose a guided activity suited to your experience.'],['11:00 AM','Explore a local trail','Enjoy the route with suitable breaks and safety precautions.'],['2:00 PM','Lunch and recovery break','Refuel at a nearby local restaurant.'],['5:00 PM','Easy evening exploration','Keep the evening flexible after an active day.']],
+ Culture:[['8:30 AM','Historic landmark visit','Discover the story and architecture of the area.'],['11:30 AM','Museum or heritage walk','Learn about local traditions and history.'],['2:00 PM','Regional lunch experience','Try a well-known local dish.'],['4:30 PM','Craft market and old town','Browse local crafts and heritage streets.']],
+ Food:[['9:00 AM','Local breakfast discovery','Try a popular regional breakfast.'],['11:30 AM','Food street exploration','Discover local snacks and specialties.'],['2:00 PM','Signature lunch experience','Enjoy a regional meal at a well-reviewed spot.'],['5:00 PM','Tea, dessert, and market stroll','Finish with a relaxed local food stop.']],
+ Relaxation:[['9:00 AM','Slow morning and breakfast','Start the day without rushing.'],['11:00 AM','Peaceful scenic stop','Enjoy a calm place and take in the surroundings.'],['2:00 PM','Leisurely lunch and downtime','Leave room for rest and spontaneous plans.'],['5:00 PM','Sunset or waterfront stroll','Wind down with a beautiful evening view.']],
+ Luxury:[['9:00 AM','Leisurely premium breakfast','Enjoy a relaxed start to the day.'],['11:00 AM','Curated local experience','Choose a memorable, comfortable activity.'],['2:00 PM','Special dining experience','Explore a standout restaurant or local cuisine.'],['5:00 PM','Scenic lounge or sunset stop','End the day somewhere special.']]
+ };
+ return pools[style]||pools.Nature;
+}
+$('tripForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const from=$('from').value.trim(),dest=$('destination').value.trim(),date=$('startDate').value,budget=Number($('budget').value),days=Number($('days').value),travelers=Number($('travelers').value),extra=$('extra').value.trim();
+ if(!from||!dest||!date||budget<1000){toast('Please complete the required fields and enter a budget of at least ₹1,000.');return}
+ const perDay=budget/days, acts=makeActivities(selectedStyle,dest,days);
+ const names=['Arrival and first impressions','Explore the highlights','Local favorites and hidden corners','A little more adventure','Slow discoveries','Your flexible day','Farewell and final moments'];
+ let output='';
+ for(let d=1;d<=days;d++){
+  const dayName=names[(d-1)%names.length];
+  output+=`<div class="day"><div class="day-head"><h3>Day ${d} · ${dayName}</h3><span class="day-tag">${selectedStyle.toUpperCase()}</span></div>`;
+  acts.forEach((a,i)=>{output+=`<div class="activity"><div class="activity-time">${a[0]}</div><div><strong>${d===1&&i===0?'Arrive and settle in':a[1]}</strong><p>${d===1&&i===0?'Travel from '+escapeHtml(from)+' to '+escapeHtml(dest)+'. '+a[2]:a[2]}</p></div></div>`});
+  output+='</div>';
+ }
+ const transport=budget*.22,stay=budget*.32,food=budget*.22,activities=budget*.18,other=budget*.06;
+ currentTrip={from,dest,date,budget,days,travelers,style:selectedStyle,extra};
+ $('resultTitle').textContent=days+' days in '+dest;
+ $('resultSub').textContent='From '+from+' · '+travelers+' traveler'+(travelers>1?'s':'')+' · '+new Date(date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+ $('daysOutput').innerHTML=output;
+ $('totalCost').textContent=money(budget);
+ $('costBreakdown').innerHTML=[['Transport',transport],['Accommodation',stay],['Food & dining',food],['Activities',activities],['Other / buffer',other]].map(x=>`<div class="cost-line"><span>${x[0]}</span><b>${money(x[1])}</b></div>`).join('');
+ $('savedNote').textContent=extra?'Your note: '+extra:'';
+ $('results').classList.add('show');$('results').scrollIntoView({behavior:'smooth',block:'start'});
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('resetBtn').addEventListener('click',()=>{setTimeout(()=>{selectedStyle='Nature';document.querySelectorAll('.style-chip').forEach((x,i)=>x.classList.toggle('active',i===0));},0)});
+$('saveTripBtn').addEventListener('click',()=>{
+ if(!currentTrip)return;
+ if(savedTrips.some(t=>t.dest===currentTrip.dest&&t.date===currentTrip.date)){toast('This trip is already saved.');return}
+ savedTrips.push({...currentTrip});$('savedCount').textContent=savedTrips.length+' saved trip'+(savedTrips.length===1?'':'s');$('savedNote').textContent='♡ Trip saved in this browser session.';toast('Your trip has been saved!');
+});
+function toggleChat(){$('chatBox').classList.toggle('open');if($('chatBox').classList.contains('open'))$('chatText').focus()}
+$('chatForm').addEventListener('submit',e=>{
+ e.preventDefault();const val=$('chatText').value.trim();if(!val)return;
+ addMsg(val,'user');$('chatText').value='';
+ const lower=val.toLowerCase();let answer='A useful way to start is to choose your dates, set a comfortable budget, and pick two or three experiences that matter most. I can help shape a sample plan in this demo, but I cannot check live availability.';
+ if(lower.includes('budget')||lower.includes('cost'))answer='Try splitting your budget into transport, accommodation, food, activities, and a small buffer. The planner above gives you an editable estimate — actual prices depend on dates and availability.';
+ else if(lower.includes('packing'))answer='Make a simple packing list: travel documents, payment methods, weather-appropriate clothes, comfortable footwear, chargers, personal essentials, and any required medicines. Check local conditions before leaving.';
+ else if(lower.includes('safe')||lower.includes('safety'))answer='Before travelling, check current official travel advisories, local rules, weather alerts, transport updates, and emergency contacts. Share your itinerary with someone you trust.';
+ else if(lower.includes('itinerary')||lower.includes('plan'))answer='Use the trip planner to enter your destination, dates, budget, and travel style. It will create a sample day-by-day outline that you can adapt.';
+ else if(lower.includes('hello')||lower.includes('hi'))answer='Hello! 🌍 Where are you thinking of travelling? I can share planning ideas, budgeting tips, and ways to organize your days.';
+ setTimeout(()=>addMsg(answer,'bot'),350);
+});
+function addMsg(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;$('chatMessages').appendChild(el);$('chatMessages').scrollTop=$('chatMessages').scrollHeight}
+</script>
+</body>
+</html>
